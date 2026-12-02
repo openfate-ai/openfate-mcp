@@ -2,7 +2,7 @@
 
 **Eight local BaZi tools for Claude Code, Claude Desktop and Cursor.** Calculate the Four Pillars, inspect the solar-time correction or ask which chart fields selected a relationship reading. No OpenFate API key is required.
 
-[**Download for Claude Desktop**](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.5.0/openfate-bazi-mcp-v0.5.0.mcpb) · [Claude Code setup](#install) · [Cursor setup](#cursor) · [繁體中文安裝](#connect-zh)
+[**Download for Claude Desktop**](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.5.0/openfate-bazi-mcp-v0.5.0.mcpb) · [Claude Code setup](#install) · [Cursor setup](#cursor) · [Recreate Ren Tieqiao’s chart](#ren-tieqiao) · [繁體中文安裝](#connect-zh)
 
 <div>
 <a href="#try-one-chart"><picture>
@@ -201,17 +201,15 @@ Calculates True Solar Time directly.
 
 Use this when a user asks why OpenFate's hour pillar differs from a clock-time tool.
 
+<a id="ren-tieqiao"></a>
+
 ### `reverse_bazi_to_solar_times`
 
-Finds possible Gregorian datetimes for a four-pillar Bazi string.
+Ren Tieqiao recorded his own Four Pillars in his commentary on *Di Tian Sui*. Paste this request into Claude or Cursor after connecting the server.
 
-Example input:
+> Use `reverse_bazi_to_solar_times` to find dates from 1900 through 2026 for 癸巳 戊午 丙午 壬辰. Use `ZI_HOUR_23`. For each distinct date, use `calculate_bazi_chart` for a male chart at 08:30 civil time, longitude 120° east, UTC+8, no DST, with True Solar Time enabled. Show the date and the four recalculated pillars.
 
-```txt
-戊寅 己未 己卯 辛未
-```
-
-This is a candidate finder. For final accuracy, recalculate the result with exact longitude, timezone, and True Solar Time.
+The reverse lookup uses clock time and finds two dates. At 08:30, both charts still read 癸巳 戊午 丙午 壬辰 after solar-time correction. [June 24, 1953](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [June 9, 2013](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale) · [The two charts in Ren’s commentary](https://github.com/openfate-ai/bazi-engine/blob/main/README.en.md#one-character)
 
 ### `get_openfate_bazi_policy`
 
@@ -299,6 +297,8 @@ MIT
 ## 繁體中文（台灣）
 
 **8 個本機八字工具**，把排盤、真太陽時換算和感情解讀接進 Claude 或 Cursor。輸入出生年月日時，工具會交回四柱；問起運日期，回傳結果也保留取節與折算依據。使用這套工具無需 OpenFate API 金鑰。
+
+任鐵樵在《滴天髓闡微》留下自己的四柱。裝好後，可以直接問 Claude 或 Cursor，哪些現代日期排得出這張盤。[複製四柱反查範例](#ren-tieqiao-zh)
 
 可以先讀 1997 年 8 月 15 日的 08:30 和 12:30 兩張盤。前一篇問約好買菜卻沒買成，在哪一步漏了交接。後一篇問替對方做了哪個決定，讓原本的一番好意變了味。用瀏覽器打開兩篇，再用下面的工具輸入同一組資料，就能核對結果。[雙盤對照](https://openfate-ai.github.io/bazi-engine/compare/) · [命例教材](https://github.com/openfate-ai/bazi-engine/blob/main/learn/README.md) · [逐年命盤資料](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0)
 
@@ -486,17 +486,15 @@ MCP 固定使用 `DAYUN_SECOND_V2`，呼叫端不能暗中切換起運規則。�
 
 當使用者問「為什麼 OpenFate 算出的時柱跟一般排盤網站不同」時，可以用這個工具說明差異。
 
+<a id="ren-tieqiao-zh"></a>
+
 ### `reverse_bazi_to_solar_times`
 
-用四柱八字反查可能的公曆時間。
+要重排任鐵樵自記的八字，可以把這句貼進已連上工具的對話。
 
-範例輸入：
+> 請用 `reverse_bazi_to_solar_times` 查 1900 到 2026 年有哪些日期符合「癸巳 戊午 丙午 壬辰」，採子初換日（`ZI_HOUR_23`）。每個日期取上午 8 點半，再用 `calculate_bazi_chart` 排男命，東經 120°、UTC+8、無夏令時間，開啟真太陽時。列出日期和重排後的四柱。
 
-```txt
-戊寅 己未 己卯 辛未
-```
-
-這是候選時間搜尋工具。最後仍應該用準確出生地經度、時區與真太陽時重新排盤。
+工具先按鐘錶時間找出兩個日期。各取上午 8 點半重排，換算真太陽時後，四柱仍是癸巳、戊午、丙午、壬辰。[1953 年 6 月 24 日](https://openfate-ai.github.io/bazi-engine/library/#id=1953-06-24T08%3A30%3A00%2B08%3A00%2Fmale) · [2013 年 6 月 9 日](https://openfate-ai.github.io/bazi-engine/library/#id=2013-06-09T08%3A30%3A00%2B08%3A00%2Fmale) · [對讀任氏兩張命例](https://github.com/openfate-ai/bazi-engine#one-character)
 
 ### `get_openfate_bazi_policy`
 
