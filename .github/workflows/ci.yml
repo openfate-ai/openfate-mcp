@@ -52,6 +52,13 @@ jobs:
           test -x /tmp/openfate-bazi-mcp-packed/node_modules/.bin/openfate-bazi-mcp
           npm ls --all --omit=dev --prefix /tmp/openfate-bazi-mcp-packed >/dev/null
 
+      - name: Install the packed server with default npm 12 settings
+        if: matrix.node-version == 22
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm12-consumer"
+          npx --yes --package=npm@12 -- npm install --prefix "$RUNNER_TEMP/npm12-consumer" ./openfate-bazi-mcp-*.tgz
+          node -e 'const sdk=require(process.env.RUNNER_TEMP+"/npm12-consumer/node_modules/@openfate/bazi-mcp/engines/ziwei/src/index.cjs"); if(typeof sdk.calculateZiweiChart!=="function") process.exit(1)'
+
       - name: Verify MCPB bundle
         if: matrix.node-version == 22
         run: npm run mcpb:pack
