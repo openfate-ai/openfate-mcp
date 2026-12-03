@@ -1,0 +1,52 @@
+{
+  "name": "@openfate/ziwei-engine",
+  "version": "0.1.2",
+  "description": "Local Zi Wei Dou Shu charts with twelve palaces, natal transformations, opposite palaces and explicit clock conventions.",
+  "main": "./src/index.cjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.cjs"
+    }
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "NOTICE.md",
+    "npm-shrinkwrap.json",
+    "vendor/iztro"
+  ],
+  "license": "MIT",
+  "author": "OpenFate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openfate-ai/ziwei-engine.git"
+  },
+  "homepage": "https://github.com/openfate-ai/ziwei-engine#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "example": "node examples/compare.cjs",
+    "data": "node scripts/generate-data.cjs",
+    "build": "tsc -p test/tsconfig.json && npm pack --dry-run --silent"
+  },
+  "dependencies": {
+    "@openfate/true-solar-time": "4.0.2",
+    "dayjs": "1.11.23",
+    "i18next": "26.7.2",
+    "lunar-lite": "0.2.9",
+    "lunar-typescript": "1.8.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "type": "commonjs"
+}

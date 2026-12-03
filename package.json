@@ -1,6 +1,6 @@
 {
   "name": "@openfate/bazi-mcp",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "mcpName": "io.github.openfate-ai/bazi-mcp",
   "description": "Twelve local MCP tools for BaZi, Zi Wei Dou Shu and Western natal charts. Inspect chart evidence and compare house systems in Claude or Cursor.",
   "type": "module",
@@ -21,7 +21,8 @@
     "README.md",
     "server.json",
     "glama.json",
-    "LICENSE"
+    "LICENSE",
+    "engines"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc && chmod +x dist/stdio.js",
@@ -66,10 +67,13 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@openfate/astrology-engine": "https://github.com/openfate-ai/astrology-engine/releases/download/v0.1.0/openfate-astrology-engine-0.1.0.tgz",
     "@openfate/bazi-engine": "2.2.0",
-    "@openfate/true-solar-time": "^4.0.2",
-    "@openfate/ziwei-engine": "https://github.com/openfate-ai/ziwei-engine/releases/download/v0.1.1/openfate-ziwei-engine-0.1.1.tgz",
+    "@openfate/true-solar-time": "4.0.2",
+    "astronomy-engine": "2.1.19",
+    "dayjs": "1.11.23",
+    "i18next": "26.7.2",
+    "lunar-lite": "0.2.9",
+    "lunar-typescript": "1.8.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -79,5 +83,15 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "imports": {
+    "#ziwei": {
+      "types": "./engines/ziwei/src/index.d.ts",
+      "default": "./engines/ziwei/src/index.cjs"
+    },
+    "#western": {
+      "types": "./engines/western/src/index.d.ts",
+      "default": "./engines/western/src/index.cjs"
+    }
   }
 }

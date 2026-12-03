@@ -28,6 +28,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Compare the bundled runtimes with their public SDK releases
+        if: matrix.node-version == 22
+        run: python3 scripts/sync-natal-sdks.py --verify
+
       - name: Verify version sync
         run: npm run verify:versions
 

@@ -4,6 +4,7 @@ WORKDIR /app
 
 COPY package.json package-lock.json tsconfig.json ./
 COPY src ./src
+COPY engines ./engines
 
 RUN npm ci
 RUN npm run build
@@ -17,6 +18,7 @@ ENV NODE_ENV=production
 COPY --chown=node:node --from=build /app/package.json ./package.json
 COPY --chown=node:node --from=build /app/node_modules ./node_modules
 COPY --chown=node:node --from=build /app/dist ./dist
+COPY --chown=node:node --from=build /app/engines ./engines
 COPY --chown=node:node server.json glama.json README.md LICENSE ./
 COPY --chown=node:node skills ./skills
 

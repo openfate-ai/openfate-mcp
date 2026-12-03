@@ -2,18 +2,18 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/hero-small-dark.webp">
   <source media="(max-width: 700px)" srcset="assets/figures/hero-small.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/hero-dark.webp">
-  <img src="assets/figures/hero.webp" width="100%" alt="OpenFate Charts MCP v0.6.0. Twelve local BaZi, Zi Wei and Western natal tools for Claude Code, Claude Desktop and Cursor. npx -y @openfate/bazi-mcp@0.6.0">
+  <img src="assets/figures/hero.webp" width="100%" alt="OpenFate Charts MCP v0.6.1. Twelve local BaZi, Zi Wei and Western natal tools for Claude Code, Claude Desktop and Cursor. npx -y @openfate/bazi-mcp@0.6.1">
 </picture>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@openfate/bazi-mcp"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-mcp?style=flat-square&label=npm&labelColor=0e0e0d&color=eaeaea"></a>
   <a href="https://github.com/openfate-ai/openfate-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/openfate-mcp/ci.yml?branch=main&style=flat-square&label=tests&labelColor=0e0e0d&color=eaeaea"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
-  <a href="https://github.com/openfate-ai/openfate-mcp/releases/tag/v0.6.0"><img alt="Desktop extension" src="https://img.shields.io/badge/desktop-.mcpb-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="https://github.com/openfate-ai/openfate-mcp/releases/tag/v0.6.1"><img alt="Desktop extension" src="https://img.shields.io/badge/desktop-.mcpb-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
   <a href="https://github.com/openfate-ai/bazi-engine"><img alt="Engine" src="https://img.shields.io/badge/engine-bazi--engine-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
 </p>
 
-<p align="center"><a href="https://github.com/openfate-ai/openfate-mcp/releases/download/v0.6.0/openfate-bazi-mcp-v0.6.0.mcpb"><strong>Download for Claude Desktop</strong></a>　·　<a href="#install">Claude Code setup</a>　·　<a href="#cursor">Cursor setup</a>　·　<a href="#ren-tieqiao">Recreate Ren Tieqiao’s chart</a>　·　<a href="#connect-zh">繁體中文安裝</a></p>
+<p align="center"><a href="https://github.com/openfate-ai/openfate-mcp/releases/download/v0.6.1/openfate-bazi-mcp-v0.6.1.mcpb"><strong>Download for Claude Desktop</strong></a>　·　<a href="#install">Claude Code setup</a>　·　<a href="#cursor">Cursor setup</a>　·　<a href="#ren-tieqiao">Recreate Ren Tieqiao’s chart</a>　·　<a href="#connect-zh">繁體中文安裝</a></p>
 
 <p align="center"><a href="https://github.com/openfate-ai/bazi-engine">BaZi · 八字</a>　 /　 <a href="https://github.com/openfate-ai/ziwei-engine">Zi Wei Dou Shu · 紫微斗數</a>　 /　 <a href="https://github.com/openfate-ai/astrology-engine">Western astrology · 西洋占星</a></p>
 
@@ -37,15 +37,15 @@ Two birth times, two rule IDs. [Try this request](#try-one-chart) or [explore al
 
 ## Install
 
-**Claude Desktop.** Download the [v0.6.0 desktop extension (.mcpb)](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.6.0/openfate-bazi-mcp-v0.6.0.mcpb) and open it in a client that supports desktop extensions. The release includes its runtime dependencies. [Release notes](https://github.com/openfate-ai/openfate-mcp/releases/tag/v0.6.0)
+**Claude Desktop.** Download the [v0.6.1 desktop extension (.mcpb)](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.6.1/openfate-bazi-mcp-v0.6.1.mcpb) and open it in a client that supports desktop extensions. The release includes its runtime dependencies. [Release notes](https://github.com/openfate-ai/openfate-mcp/releases/tag/v0.6.1)
 
 **Claude Code.** With Node.js 20+ and `npx` on your path, run:
 
 ```sh
-claude mcp add --transport stdio openfate-bazi -- npx -y @openfate/bazi-mcp@0.6.0
+claude mcp add --transport stdio openfate-bazi -- npx -y @openfate/bazi-mcp@0.6.1
 ```
 
-Run `claude mcp get openfate-bazi` to check the connection. **Cursor and Cline** can launch the same stdio server using the JSON configurations below. Running `npx -y @openfate/bazi-mcp@0.6.0` directly starts a process that waits for an MCP client on stdin. [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+Run `claude mcp get openfate-bazi` to check the connection. **Cursor and Cline** can launch the same stdio server using the JSON configurations below. Running `npx -y @openfate/bazi-mcp@0.6.1` directly starts a process that waits for an MCP client on stdin. [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
 
 ### Try one chart
 
@@ -308,7 +308,7 @@ tests/tsconfig.source.json` checks the coordinated source contract without emitt
 
 ### Engine compatibility
 
-Version 0.6 uses BaZi 2.2.0, Zi Wei 0.1.1 and Western Astrology 0.1.0. The stdio smoke test calls the installed server, compares its chapter and chart with the SDK, and checks unknown birth times and historical DST. [Test cases](tests/smoke-stdio.ts)
+The npm package includes both natal SDK runtimes. Run `python3 scripts/sync-natal-sdks.py --verify` to check their files and licenses against the published GitHub archives. Version 0.6.1 uses BaZi 2.2.0, Zi Wei 0.1.2 and Western Astrology 0.1.0. The stdio smoke test calls the installed server, compares its chapter and chart with the SDK, and checks unknown birth times and historical DST. [Test cases](tests/smoke-stdio.ts)
 
 ## Privacy
 
@@ -337,6 +337,7 @@ Chart calculations run in the local MCP subprocess. The host client receives the
 
 | Date | Version | What changed |
 | --- | --- | --- |
+| 2026‑12‑03 | v0.6.1 | Bundled both public natal SDKs for installation with default npm 12 settings |
 | 2026‑12‑03 | v0.6.0 | Added Zi Wei natal and palace tools, Western natal charts and a two-system house comparison |
 | 2026‑12‑03 | README | Ink cover, black-and-white figures and dark mode |
 | 2026‑12‑02 | README | Reverse-search Ren Tieqiao’s Four Pillars over MCP |
@@ -391,15 +392,15 @@ MIT
 
 <a id="connect-zh"></a>
 
-**Claude Desktop** 可直接[下載 v0.6.0 桌面擴充套件](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.6.0/openfate-bazi-mcp-v0.6.0.mcpb)，在支援 MCPB 的客戶端開啟。安裝包已包含所需依賴。
+**Claude Desktop** 可直接[下載 v0.6.1 桌面擴充套件](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.6.1/openfate-bazi-mcp-v0.6.1.mcpb)，在支援 MCPB 的客戶端開啟。安裝包已包含所需依賴。
 
 **Claude Code** 使用 Node.js 20 以上的環境，確認終端機找得到 `npx`，再執行：
 
 ```sh
-claude mcp add --transport stdio openfate-bazi -- npx -y @openfate/bazi-mcp@0.6.0
+claude mcp add --transport stdio openfate-bazi -- npx -y @openfate/bazi-mcp@0.6.1
 ```
 
-用 `claude mcp get openfate-bazi` 查看連線狀態。Cursor 或 Cline 可使用下方 JSON 設定。若直接執行 `npx -y @openfate/bazi-mcp@0.6.0`，程式會等待客戶端從標準輸入送來請求。[Claude Code 安裝說明](https://code.claude.com/docs/en/mcp)
+用 `claude mcp get openfate-bazi` 查看連線狀態。Cursor 或 Cline 可使用下方 JSON 設定。若直接執行 `npx -y @openfate/bazi-mcp@0.6.1`，程式會等待客戶端從標準輸入送來請求。[Claude Code 安裝說明](https://code.claude.com/docs/en/mcp)
 
 <a id="first-chart-zh"></a>
 
@@ -652,7 +653,7 @@ npm run smoke
 
 ### 引擎相容性
 
-0.6 版使用八字引擎 2.2.0、紫微引擎 0.1.1 與西洋占星引擎 0.1.0。測試會啟動 stdio 伺服器，比對 MCP 與 SDK 回傳的命盤和解讀，並涵蓋出生時辰不詳及歷史夏令時間。[測試命例](tests/smoke-stdio.ts)
+npm 套件隨附紫微與西洋占星的公開引擎。可用 `python3 scripts/sync-natal-sdks.py --verify` 逐檔核對 GitHub 發布內容與授權。0.6.1 版使用八字引擎 2.2.0、紫微引擎 0.1.2 與西洋占星引擎 0.1.0。測試會啟動 stdio 伺服器，比對 MCP 與 SDK 回傳的命盤和解讀，並涵蓋出生時辰不詳及歷史夏令時間。[測試命例](tests/smoke-stdio.ts)
 
 ## 隱私
 
@@ -681,6 +682,7 @@ npm run smoke
 
 | 日期 | 版本 | 內容 |
 | --- | --- | --- |
+| 2026‑12‑03 | v0.6.1 | 隨附兩套公開引擎，支援 npm 12 預設安裝設定 |
 | 2026‑12‑03 | v0.6.0 | 新增紫微本命盤、單宮三方四正、西洋本命盤與雙宮制對照 |
 | 2026‑12‑03 | README | 墨色封面、黑白圖版、支援深色模式 |
 | 2026‑12‑02 | README | 用 MCP 反查任鐵樵自記的四柱 |

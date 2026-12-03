@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { calculateZiweiChart, inspectZiweiPalace } from '@openfate/ziwei-engine';
-import { calculateWesternChart, compareWesternHouses } from '@openfate/astrology-engine';
+import { calculateZiweiChart, inspectZiweiPalace } from '#ziwei';
+import { calculateWesternChart, compareWesternHouses } from '#western';
 import { z } from 'zod';
 
 const datetime = z

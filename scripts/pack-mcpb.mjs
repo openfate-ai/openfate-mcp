@@ -29,6 +29,7 @@ await mkdir(path.join(buildDirectory, 'assets'), { recursive: true });
 await mkdir(releaseDirectory, { recursive: true });
 
 await Promise.all([
+  cp(path.join(repositoryRoot, 'engines'), path.join(buildDirectory, 'engines'), { recursive: true }),
   cp(path.join(repositoryRoot, 'dist'), path.join(buildDirectory, 'dist'), { recursive: true }),
   cp(path.join(repositoryRoot, 'mcpb', 'assets', 'icon.png'), path.join(buildDirectory, 'assets', 'icon.png')),
   cp(path.join(repositoryRoot, 'LICENSE'), path.join(buildDirectory, 'LICENSE')),
