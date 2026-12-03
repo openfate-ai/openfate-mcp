@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "openfate-bazi-mcp",
   "display_name": "OpenFate Charts MCP",
-  "version": "0.6.1",
-  "description": "Twelve local tools for BaZi, Zi Wei Dou Shu and Western natal charts.",
-  "long_description": "Calculate Four Pillars, trace BaZi readings to their chart evidence, inspect the stars and transformations in a Zi Wei palace, or compare Whole Sign and Equal houses on a Western natal chart. The extension includes its chart engines and runs locally without an OpenFate API key.",
+  "version": "0.7.0",
+  "description": "Fourteen local tools for BaZi, Zi Wei Dou Shu and Western chart calculations and readings.",
+  "long_description": "Read a published chapter from any of three Traditional Chinese chart libraries, trace the rules to the chart, or compare Whole Sign and Equal houses. The extension includes its engines and runs locally without an API key.",
   "author": {
     "name": "OpenFate Engineering",
     "url": "https://openfate.ai"

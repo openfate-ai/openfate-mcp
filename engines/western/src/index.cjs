@@ -191,3 +191,10 @@ function compareWesternHouses(input) {
 
 exports.calculateWesternChart = calculateWesternChart;
 exports.compareWesternHouses = compareWesternHouses;
+const { readWesternChart } = require('./readings.cjs');
+const { sampleForId } = require('./edition.cjs');
+exports.readWesternChart = readWesternChart;
+exports.readWesternSample = function readWesternSample(id) {
+  const sample = sampleForId(id);
+  return { id:sample.id, ...readWesternChart(calculateWesternChart(sample.input)) };
+};

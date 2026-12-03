@@ -1,6 +1,6 @@
 {
   "name": "@openfate/astrology-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local tropical natal charts with ten geocentric bodies, five major aspects, angles, Whole Sign and Equal houses.",
   "main": "./src/index.cjs",
   "types": "./src/index.d.ts",
@@ -32,7 +32,8 @@
     "test": "node --test test/*.test.cjs",
     "example": "node examples/compare.cjs",
     "data": "node scripts/generate-data.cjs",
-    "build": "tsc -p test/tsconfig.json && npm pack --dry-run --silent"
+    "build": "tsc -p test/tsconfig.json && npm run reader:build && npm pack --dry-run --silent",
+    "reader:build": "node scripts/build-reader.cjs"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19"
@@ -41,6 +42,7 @@
     "access": "public"
   },
   "devDependencies": {
+    "esbuild": "0.28.1",
     "typescript": "5.9.3"
   }
 }

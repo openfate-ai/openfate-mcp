@@ -10,8 +10,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINES = (
-    ("ziwei", "ziwei-engine", "0.1.2", "e4296a00e6d723ef6951d88cb870665a445946c7f649c5a2a9067776b97cfa5c"),
-    ("western", "astrology-engine", "0.1.0", "72cd263c3597ac7c2d0b7594475c58a70b5fe9f2ee7c854dc0e4a9b8469d8efa"),
+    ("ziwei", "ziwei-engine", "0.2.0", "294cf89c2bdbd1ec3c0b685caa0014a7ca33d5926d7cebadafefb4f7cfed637b"),
+    ("western", "astrology-engine", "0.2.0", "6b5e9214a3a3fff4fe82ae679777bb4794d59f6db0a88e9d473e1a61767a348e"),
 )
 
 

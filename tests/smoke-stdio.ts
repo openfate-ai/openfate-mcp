@@ -7,6 +7,8 @@ import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotoc
 
 /* Engine Types */
 import engine, { type BaziInput, type BranchInteraction } from '@openfate/bazi-engine';
+import { readZiweiSample } from '#ziwei';
+import { readWesternSample } from '#western';
 
 /* Node */
 import { spawnSync } from 'node:child_process';
@@ -238,7 +240,7 @@ async function main(): Promise<void> {
 
     const tools = await client.listTools();
     const toolNames = tools.tools.map((tool) => tool.name);
-    assert.equal(toolNames.length, 12, 'public tool inventory');
+    assert.equal(toolNames.length, 14, 'public tool inventory');
     assert.equal(new Set(toolNames).size, toolNames.length);
     const ziweiBirth = { datetime: '2000-08-16T04:00:00+08:00', gender: 'female' };
     const westernBirth = { datetime: '2024-04-08T18:00:00Z', latitude: 25.033, longitude: 121.5654 };
@@ -259,6 +261,24 @@ async function main(): Promise<void> {
       if (name === 'inspect_ziwei_palace') assert.equal(out.data.opposite.branch, '子');
       if (name === 'calculate_western_natal_chart') assert.equal(out.data.positions.length, 10);
       if (name === 'compare_western_houses') assert.equal(out.data.positions.find((p: {body: string}) => p.body === 'Venus').equalHouse, 2);
+    }
+    for (const [name, sampleId, topic, read] of [
+      ['read_ziwei_chapter', '1900-01-31T00:30:00+08:00/female', 'life-body', readZiweiSample],
+      ['read_western_chapter', '2024-04-09T02:30:00+08:00', 'aspect', readWesternSample],
+    ] as const) {
+      const call = await client.callTool({name, arguments:{sampleId,topic}}) as ToolCallResult;
+      assert.notEqual(call.isError,true);
+      const out=JSON.parse(call.content[0].text);
+      assert.deepEqual(out,call.structuredContent);
+      const expected=await read(sampleId);
+      assert.deepEqual(out.data.chapter,expected.chapters.find(c=>c.id===topic));
+      assert.deepEqual(out.data.chart,expected.chart);
+      assert.equal(out.data.license,'CC BY 4.0');
+      const query=new URLSearchParams(new URL(out.data.readerUrl).hash.slice(1));
+      assert.equal(query.get('date'),sampleId.slice(0,10));
+      assert.equal(query.get('chapter'),topic);
+      assert.equal((await client.callTool({name,arguments:{sampleId:sampleId.replace(':30:00',':24:00'),topic}})).isError,true);
+      assert.equal((await client.callTool({name,arguments:{sampleId,topic:'unknown'}})).isError,true);
     }
     for (const name of ['calculate_ziwei_chart', 'calculate_western_natal_chart']) {
       const args = name === 'calculate_ziwei_chart' ? ziweiBirth : westernBirth;

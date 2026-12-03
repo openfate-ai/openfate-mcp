@@ -8,8 +8,8 @@ function readClock(datetime) {
   const [year, month, day, hour, minute, second] = match
     .slice(1, 7)
     .map((value) => Number(value || 0));
-  if (year < 1901 || year > 2099 || hour > 23 || minute > 59 || second > 59) {
-    throw new RangeError('Use a valid civil date and time in 1901–2099.');
+  if (datetime.slice(0, 10) < '1900-01-31' || year > 2099 || hour > 23 || minute > 59 || second > 59) {
+    throw new RangeError('Use a valid civil date from 1900-01-31 through 2099-12-31.');
   }
   const civil = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
   if (

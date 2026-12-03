@@ -6,6 +6,7 @@ export interface ZiweiInput {
   dayBoundary?: 'zi-23' | 'midnight';
   leapMonth?: 'split-halves' | 'same-month';
 }
+export { readZiweiChart, readZiweiSample, type ReadingChapter, type ZiweiReadingFacts } from './reading-types';
 export interface Star {
   name: string;
   brightness: string | null;

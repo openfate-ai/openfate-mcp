@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.openfate-ai/bazi-mcp",
   "title": "OpenFate Charts MCP",
-  "description": "Twelve local tools for BaZi, Zi Wei Dou Shu and Western natal charts, with traceable chart fields.",
+  "description": "Fourteen local tools for BaZi, Zi Wei and Western charts with reproducible chapters and evidence.",
   "repository": {
     "url": "https://github.com/openfate-ai/openfate-mcp",
     "source": "github"
   },
-  "version": "0.6.1",
+  "version": "0.7.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@openfate/bazi-mcp",
-      "version": "0.6.1",
+      "version": "0.7.0",
       "transport": {
         "type": "stdio"
       }

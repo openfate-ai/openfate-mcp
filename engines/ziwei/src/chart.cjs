@@ -60,9 +60,9 @@ function natal(input) {
   const hour = clockDate.getUTCHours();
   const rolledDate = dayBoundary === 'zi-23' && hour === 23;
   const placement = new Date(clockDate.getTime() + (rolledDate ? 86400000 : 0));
-  if (placement.getUTCFullYear() < 1901 || placement.getUTCFullYear() > 2099)
-    throw new RangeError('Effective chart date is outside 1901–2099.');
   const placementDate = placement.toISOString().slice(0, 10);
+  if (placementDate < '1900-01-31' || placementDate > '2099-12-31')
+    throw new RangeError('Effective chart date is outside 1900-01-31 through 2099-12-31.');
   // iztro's late-Zi index would advance the day again. The date above already owns this decision.
   const hourIndex = mod12(Math.floor((hour + 1) / 2));
   const chart = astro.bySolar(

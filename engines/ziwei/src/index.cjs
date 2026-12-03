@@ -54,3 +54,10 @@ function inspectZiweiPalace(chart, index) {
 exports.calculateZiweiChart = calculateZiweiChart;
 exports.calculateZiweiCharts = calculateZiweiCharts;
 exports.inspectZiweiPalace = inspectZiweiPalace;
+const { readZiweiChart } = require('./readings.cjs');
+const { sampleForId } = require('./edition.cjs');
+exports.readZiweiChart = readZiweiChart;
+exports.readZiweiSample = async function readZiweiSample(id) {
+  const sample = sampleForId(id);
+  return { id:sample.id, ...readZiweiChart(await calculateZiweiChart(sample.input)) };
+};

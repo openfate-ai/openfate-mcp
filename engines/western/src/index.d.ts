@@ -1,4 +1,5 @@
 export type HouseSystem = 'whole-sign' | 'equal';
+export { readWesternChart, readWesternSample, type ReadingChapter, type WesternReadingFacts } from './reading-types';
 export type Body =
   | 'Sun'
   | 'Moon'

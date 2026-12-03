@@ -1,13 +1,13 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { calculateZiweiChart, inspectZiweiPalace } from '#ziwei';
-import { calculateWesternChart, compareWesternHouses } from '#western';
+import { calculateZiweiChart, inspectZiweiPalace, readZiweiSample } from '#ziwei';
+import { calculateWesternChart, compareWesternHouses, readWesternSample } from '#western';
 import { z } from 'zod';
 
 const datetime = z
   .string()
   .max(25)
   .describe(
-    'Gregorian birth time in 1901–2099 with a known UTC offset or Z, e.g. 2024-04-09T02:00:00+08:00.',
+    'Gregorian birth time with a known offset or Z. Western charts start in 1900, Zi Wei on 1900-01-31. Both end in 2099.',
   );
 const longitude = z.number().min(-180).max(180).describe('Longitude in degrees, east positive.');
 const latitude = z.number().min(-90).max(90).describe('Latitude in degrees, north positive.');
@@ -53,7 +53,105 @@ async function result<T>(engine: string, calculate: () => Promise<T> | T) {
   }
 }
 
+type Book = Awaited<ReturnType<typeof readZiweiSample>> | ReturnType<typeof readWesternSample>;
+
+function selectChapter(book: Book, topic: string, repo: string) {
+  const chapter = book.chapters.find((candidate) => candidate.id === topic);
+  if (!chapter) throw new RangeError('Unknown chapter.');
+  const query = new URLSearchParams({
+    date: book.id.slice(0, 10),
+    hour: String(Number(book.id.slice(11, 13))),
+    chapter: topic,
+  });
+  const gender = book.id.split('/')[1];
+  if (gender) query.set('gender', gender);
+  return {
+    sampleId: book.id,
+    edition: book.edition,
+    license: 'CC BY 4.0',
+    chart: book.chart,
+    chapter,
+    readerUrl: 'https://openfate-ai.github.io/' + repo + '/#' + query,
+  };
+}
+
 export function registerNatalTools(server: McpServer) {
+  server.registerTool(
+    'read_ziwei_chapter',
+    {
+      title: 'Read a published Zi Wei chapter',
+      description:
+        'Read one of thirteen Traditional Chinese chapters in a sampled Zi Wei chart. Returns the text, rule, compact chart, evidence paths and a link to the same page in the public reader.',
+      inputSchema: z
+        .object({
+          sampleId: z
+            .string()
+            .max(36)
+            .describe(
+              'YYYY-MM-DDTHH:30:00+08:00/female or /male, even hours 00–22, from 1900-01-31 through 2026-12-03.',
+            ),
+          topic: z.enum([
+            'life',
+            'siblings',
+            'partnership',
+            'mentoring',
+            'resources',
+            'rhythm',
+            'away',
+            'allies',
+            'work',
+            'home',
+            'rest',
+            'elders',
+            'life-body',
+          ]),
+        })
+        .strict(),
+      annotations,
+    },
+    ({ sampleId, topic }) =>
+      result('@openfate/ziwei-engine', async () =>
+        selectChapter(await readZiweiSample(sampleId), topic, 'ziwei-engine'),
+      ),
+  );
+
+  server.registerTool(
+    'read_western_chapter',
+    {
+      title: 'Read a published Western astrology chapter',
+      description:
+        'Read one of thirteen Traditional Chinese chapters at a sampled hour. Returns the full text, rule and chart evidence. The edition uses Taipei coordinates, a fixed +08:00 offset, Whole Sign houses and a 6-degree orb.',
+      inputSchema: z
+        .object({
+          sampleId: z
+            .string()
+            .max(25)
+            .describe('YYYY-MM-DDTHH:30:00+08:00, any hour 00–23, from 1900-01-31 through 2026-12-03.'),
+          topic: z.enum([
+            'sun',
+            'moon',
+            'mercury',
+            'venus',
+            'mars',
+            'jupiter',
+            'saturn',
+            'uranus',
+            'neptune',
+            'pluto',
+            'ascendant',
+            'midheaven',
+            'aspect',
+          ]),
+        })
+        .strict(),
+      annotations,
+    },
+    ({ sampleId, topic }) =>
+      result('@openfate/astrology-engine', () =>
+        selectChapter(readWesternSample(sampleId), topic, 'astrology-engine'),
+      ),
+  );
+
   server.registerTool(
     'calculate_ziwei_chart',
     {
