@@ -15,6 +15,8 @@
 
 <p align="center"><a href="https://github.com/openfate-ai/openfate-mcp/releases/download/v0.5.0/openfate-bazi-mcp-v0.5.0.mcpb"><strong>Download for Claude Desktop</strong></a>　·　<a href="#install">Claude Code setup</a>　·　<a href="#cursor">Cursor setup</a>　·　<a href="#ren-tieqiao">Recreate Ren Tieqiao’s chart</a>　·　<a href="#connect-zh">繁體中文安裝</a></p>
 
+<p align="center"><em>Every chart your AI assistant gives you can be traced to a rule ID and the characters that triggered it.</em></p>
+
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/stats-small-dark.webp">
   <source media="(max-width: 700px)" srcset="assets/figures/stats-small.webp">
@@ -307,11 +309,58 @@ Chart calculations run in the local MCP subprocess. The host client receives the
 ## OpenFate Links
 
 - [OpenFate.ai](https://openfate.ai)
-- [Free Bazi Chart Calculator](https://openfate.ai/en/bazi-chart)
-- [AI Bazi Reading](https://openfate.ai/en/bazi)
-- [Bazi Compatibility](https://openfate.ai/en/compatibility/bazi/marriage)
-- [True Solar Time Guide](https://openfate.ai/en/insights/true-solar-time)
+- [Free Bazi Chart Calculator](https://openfate.ai/en/bazi-chart?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
+- [AI Bazi Reading](https://openfate.ai/en/bazi?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
+- [Bazi Compatibility](https://openfate.ai/en/compatibility/bazi/marriage?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
+- [True Solar Time Guide](https://openfate.ai/en/insights/true-solar-time?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
 - [OpenFate llms.txt](https://openfate.ai/llms.txt)
+
+## Where it is listed
+
+| Channel | Name | Use it for |
+| --- | --- | --- |
+| [npm](https://www.npmjs.com/package/@openfate/bazi-mcp) | `@openfate/bazi-mcp` | Claude Code, Cursor, Cline and any stdio client |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.openfate-ai) | `io.github.openfate-ai/bazi-mcp` | Clients that discover servers from the registry |
+| [GitHub Releases](https://github.com/openfate-ai/openfate-mcp/releases) | `openfate-bazi-mcp-v<version>.mcpb` | One-click install in Claude Desktop |
+| [Glama](https://glama.ai/mcp/servers/openfate-ai/openfate-mcp) | `openfate-ai/openfate-mcp` | Docker-based hosting and server directory |
+| [Agent Skill](skills/openfate-bazi) | `openfate-bazi` | Claude Skills, Claude Code and Codex-style agents |
+
+## Changelog
+
+| Date | Version | What changed |
+| --- | --- | --- |
+| 2026‑12‑03 | README | Ink cover, black-and-white figures and dark mode |
+| 2026‑12‑02 | README | Reverse-search Ren Tieqiao’s Four Pillars over MCP |
+| 2026‑11‑24 | v0.5.0 | `read_bazi_corpus_chapter` reads a published corpus chapter by sample ID; guided first chart and client setup |
+| 2026‑11‑23 | v0.4.0 | `read_bazi_relationship` returns traceable relationship readings with rule ID and chart evidence |
+| 2026‑09‑20 | v0.3.0–v0.3.1 | Second-resolved Da Yun onset; every branch-interaction occurrence kept |
+| 2026‑07‑01 | v0.2.4–v0.2.6 | Historical DST correction kept across the server boundary; registry metadata synced |
+| 2026‑06‑18 | v0.2.0–v0.2.3 | Richer chart output, desktop extension (.mcpb), automated GitHub and MCP Registry releases |
+| 2026‑06‑17 | v0.1.2 | First public release on npm and the MCP Registry |
+
+Full history: [Releases](https://github.com/openfate-ai/openfate-mcp/releases).
+
+## Open-source scope
+
+| In this repository (MIT) | Stays on OpenFate.ai |
+| --- | --- |
+| The MCP server and all eight tools | Paid full reports |
+| Agent Skill, desktop extension build and Docker image | AI chat and Q&A |
+| Smoke tests against the published engine | Accounts, points and membership |
+
+Calculations come from the open [OpenFate Bazi Engine](https://github.com/openfate-ai/bazi-engine), the same rules OpenFate.ai uses in production.
+
+## Contributing
+
+Issues and pull requests are welcome. For a calculation discrepancy, include the civil birth time, timezone or IANA name, longitude, day boundary and Da Yun timing version, plus the result you expected. Run `npm run build` and `npm run smoke` before opening a pull request. Details: [CONTRIBUTING.md](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## About and contact
+
+**Mission**　An AI assistant should not invent a Bazi chart. These tools hand it a deterministic calculation with the rule IDs and chart fields behind every answer, so the user can check it.
+
+**Stack**　TypeScript · Model Context Protocol SDK · stdio transport · Node.js 20+ · [`@openfate/bazi-engine`](https://github.com/openfate-ai/bazi-engine)
+
+**Contact**　Questions and bugs: [GitHub issues](https://github.com/openfate-ai/openfate-mcp/issues). Product and partnerships: [OpenFate.ai](https://openfate.ai/en?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp).
 
 ## License
 
@@ -595,11 +644,58 @@ npm run smoke
 ## OpenFate 連結
 
 - [OpenFate.ai](https://openfate.ai)
-- [免費八字排盤工具](https://openfate.ai/zh-hant/bazi-chart)
-- [AI 八字解讀](https://openfate.ai/zh-hant/bazi)
-- [八字合盤](https://openfate.ai/zh-hant/compatibility/bazi/marriage)
-- [真太陽時說明](https://openfate.ai/zh-hant/insights/true-solar-time)
+- [免費八字排盤工具](https://openfate.ai/zh-hant/bazi-chart?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
+- [AI 八字解讀](https://openfate.ai/zh-hant/bazi?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
+- [八字合盤](https://openfate.ai/zh-hant/compatibility/bazi/marriage?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
+- [真太陽時說明](https://openfate.ai/zh-hant/insights/true-solar-time?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)
 - [OpenFate llms.txt](https://openfate.ai/llms.txt)
+
+## 上架位置
+
+| 管道 | 名稱 | 適合 |
+| --- | --- | --- |
+| [npm](https://www.npmjs.com/package/@openfate/bazi-mcp) | `@openfate/bazi-mcp` | Claude Code、Cursor、Cline 等 stdio 客戶端 |
+| [官方 MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.openfate-ai) | `io.github.openfate-ai/bazi-mcp` | 從 Registry 搜尋伺服器的客戶端 |
+| [GitHub Releases](https://github.com/openfate-ai/openfate-mcp/releases) | `openfate-bazi-mcp-v<版本>.mcpb` | Claude Desktop 一鍵安裝 |
+| [Glama](https://glama.ai/mcp/servers/openfate-ai/openfate-mcp) | `openfate-ai/openfate-mcp` | Docker 部署與伺服器目錄 |
+| [Agent Skill](skills/openfate-bazi) | `openfate-bazi` | Claude Skills、Claude Code、Codex 類代理 |
+
+## 更新紀錄
+
+| 日期 | 版本 | 內容 |
+| --- | --- | --- |
+| 2026‑12‑03 | README | 墨色封面、黑白圖版、支援深色模式 |
+| 2026‑12‑02 | README | 用 MCP 反查任鐵樵自記的四柱 |
+| 2026‑11‑24 | v0.5.0 | 新增 `read_bazi_corpus_chapter`，用樣本編號讀命盤庫章節；加入第一張盤的引導與客戶端設定 |
+| 2026‑11‑23 | v0.4.0 | 新增 `read_bazi_relationship`，感情解讀附規則編號與盤面依據 |
+| 2026‑09‑20 | v0.3.0–v0.3.1 | 秒級起運；地支關係每次出現都保留 |
+| 2026‑07‑01 | v0.2.4–v0.2.6 | 歷史夏令時修正穿過伺服器邊界仍正確；同步各平台版本資料 |
+| 2026‑06‑18 | v0.2.0–v0.2.3 | 排盤欄位擴充、桌面擴充套件（.mcpb）、自動發布到 GitHub 與 MCP Registry |
+| 2026‑06‑17 | v0.1.2 | 首次公開發布到 npm 與 MCP Registry |
+
+完整紀錄見 [Releases](https://github.com/openfate-ai/openfate-mcp/releases)。
+
+## 開源範圍
+
+| 在這個倉庫（MIT） | 留在 OpenFate.ai |
+| --- | --- |
+| MCP 伺服器與 8 個工具 | 付費完整報告 |
+| Agent Skill、桌面擴充套件與 Docker 映像 | AI 對話與問答 |
+| 對照公開引擎的 smoke 測試 | 帳號、點數與會員 |
+
+計算來自開源的 [OpenFate 八字引擎](https://github.com/openfate-ai/bazi-engine)，與 OpenFate.ai 正式站用同一套規則。
+
+## 參與貢獻
+
+歡迎提 Issue 與 Pull Request。回報排盤差異時，請附出生的民用時間、時區或 IANA 名稱、經度、換日與起運版本，以及你預期的結果。送出前請跑 `npm run build` 和 `npm run smoke`。詳見 [CONTRIBUTING.md](CONTRIBUTING.md) · [行為準則](CODE_OF_CONDUCT.md)
+
+## 關於與聯絡
+
+**理念**　AI 助理不該自己編八字。這套工具交給它確定性的排盤結果，每個答案都附規則編號和盤面欄位，使用者可以自己核對。
+
+**技術組成**　TypeScript · Model Context Protocol SDK · stdio 傳輸 · Node.js 20+ · [`@openfate/bazi-engine`](https://github.com/openfate-ai/bazi-engine)
+
+**聯絡**　問題與錯誤回報請開 [GitHub Issue](https://github.com/openfate-ai/openfate-mcp/issues)。產品與合作請見 [OpenFate.ai](https://openfate.ai/zh-hant?utm_source=github&utm_medium=readme&utm_campaign=bazi_mcp)。
 
 ## 授權
 
