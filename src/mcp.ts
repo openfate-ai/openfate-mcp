@@ -1,5 +1,6 @@
 /* MCP */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { registerNatalTools } from './natal-tools.js';
 
 /* Engine */
 import engine, { type BaziInput, type DayBoundaryMode } from '@openfate/bazi-engine';
@@ -241,7 +242,7 @@ export function createServer(): McpServer {
     },
     {
       instructions:
-        'Use these tools for deterministic Bazi/Four Pillars calculations. Do not manually calculate pillars or Da Yun onset with the language model. Ask for longitude and timezone data when precise true solar time or DAYUN_SECOND_V2 timing matters, and check the Da Yun timing receipt before presenting an exact onset.',
+        'Use these tools for local Bazi, Zi Wei Dou Shu and Western natal charts. For the latter two, supply the recorded birth time with its UTC offset. Do not manually calculate pillars or Da Yun onset with the language model. Ask for longitude and timezone data when precise true solar time or DAYUN_SECOND_V2 timing matters, and check the Da Yun timing receipt before presenting an exact onset.',
     },
   );
 
@@ -501,5 +502,6 @@ export function createServer(): McpServer {
     },
   );
 
+  registerNatalTools(server);
   return server;
 }

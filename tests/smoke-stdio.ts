@@ -238,6 +238,33 @@ async function main(): Promise<void> {
 
     const tools = await client.listTools();
     const toolNames = tools.tools.map((tool) => tool.name);
+    assert.equal(toolNames.length, 12, 'public tool inventory');
+    assert.equal(new Set(toolNames).size, toolNames.length);
+    const ziweiBirth = { datetime: '2000-08-16T04:00:00+08:00', gender: 'female' };
+    const westernBirth = { datetime: '2024-04-08T18:00:00Z', latitude: 25.033, longitude: 121.5654 };
+    for (const [name, args, engine] of [
+      ['calculate_ziwei_chart', ziweiBirth, '@openfate/ziwei-engine'],
+      ['inspect_ziwei_palace', ziweiBirth, '@openfate/ziwei-engine'],
+      ['calculate_western_natal_chart', westernBirth, '@openfate/astrology-engine'],
+      ['compare_western_houses', westernBirth, '@openfate/astrology-engine'],
+    ] as const) {
+      assert.ok(toolNames.includes(name), name);
+      const call = await client.callTool({name, arguments: args}) as ToolCallResult;
+      assert.notEqual(call.isError, true, name);
+      const out = JSON.parse(call.content[0].text);
+      assert.deepEqual(out, call.structuredContent);
+      assert.equal(out.attribution.engine, engine);
+      assert.equal(out.attribution.url, 'https://openfate.ai');
+      if (name === 'calculate_ziwei_chart') assert.equal(out.data.palaces[out.data.lifePalaceIndex].branch, '午');
+      if (name === 'inspect_ziwei_palace') assert.equal(out.data.opposite.branch, '子');
+      if (name === 'calculate_western_natal_chart') assert.equal(out.data.positions.length, 10);
+      if (name === 'compare_western_houses') assert.equal(out.data.positions.find((p: {body: string}) => p.body === 'Venus').equalHouse, 2);
+    }
+    for (const name of ['calculate_ziwei_chart', 'calculate_western_natal_chart']) {
+      const args = name === 'calculate_ziwei_chart' ? ziweiBirth : westernBirth;
+      const invalid = await client.callTool({name, arguments: {...args, datetime: '2023-02-29T07:00Z'}});
+      assert.equal(invalid.isError, true, name + ' rejects an invalid date');
+    }
     assert.ok(toolNames.includes('calculate_bazi_chart'));
     assert.ok(toolNames.includes('read_bazi_corpus_chapter'));
     const published = await client.callTool({ name: 'read_bazi_corpus_chapter',

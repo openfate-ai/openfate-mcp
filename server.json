@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.openfate-ai/bazi-mcp",
-  "title": "OpenFate Bazi MCP",
-  "description": "OpenFate Bazi MCP with True Solar Time, Four Pillars, Da Yun, and branch interactions.",
+  "title": "OpenFate Charts MCP",
+  "description": "Twelve local tools for BaZi, Zi Wei Dou Shu and Western natal charts, with traceable chart fields.",
   "repository": {
     "url": "https://github.com/openfate-ai/openfate-mcp",
     "source": "github"
   },
-  "version": "0.5.0",
+  "version": "0.6.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@openfate/bazi-mcp",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "transport": {
         "type": "stdio"
       }

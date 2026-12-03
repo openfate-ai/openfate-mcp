@@ -43,7 +43,7 @@ jobs:
           gh release view "v${VERSION}" >/dev/null 2>&1 ||
             gh release create "v${VERSION}" \
               --generate-notes \
-              --title "v${VERSION} - OpenFate Bazi MCP"
+              --title "v${VERSION} - OpenFate Charts MCP"
           gh release upload "v${VERSION}" \
             "release/openfate-bazi-mcp-v${VERSION}.mcpb" \
             --clobber
