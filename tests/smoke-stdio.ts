@@ -240,8 +240,48 @@ async function main(): Promise<void> {
 
     const tools = await client.listTools();
     const toolNames = tools.tools.map((tool) => tool.name);
-    assert.equal(toolNames.length, 14, 'public tool inventory');
+    assert.equal(toolNames.length, 16, 'public tool inventory');
     assert.equal(new Set(toolNames).size, toolNames.length);
+    for (const [name, count] of [
+      ['detect_ziwei_patterns', 83],
+      ['detect_western_patterns', 36],
+    ] as const) {
+      const inventory = (await client.callTool({
+        name,
+        arguments: { mode: 'catalog' },
+      })) as ToolCallResult;
+      assert.equal(JSON.parse(inventory.content[0].text).data.catalog.length, count);
+      const invalid = (await client.callTool({ name, arguments: {} })) as ToolCallResult;
+      assert.equal(invalid.isError, true);
+    }
+    for (const [name, args, expected] of [
+      [
+        'detect_ziwei_patterns',
+        { datetime: '1900-01-31T00:30:00+08:00', gender: 'female', patternId: 'return-in-glory' },
+        'needs-input',
+      ],
+      [
+        'detect_ziwei_patterns',
+        {
+          datetime: '1900-01-31T00:30:00+08:00',
+          gender: 'female',
+          patternId: 'return-in-glory',
+          youthSetback: true,
+        },
+        'matched',
+      ],
+      [
+        'detect_western_patterns',
+        { datetime: '2000-01-01T00:00:00Z', patternId: 'house-stellium' },
+        'needs-input',
+      ],
+    ] as const) {
+      const output = (await client.callTool({ name, arguments: args })) as ToolCallResult;
+      assert.notEqual(output.isError, true);
+      const data = JSON.parse(output.content[0].text).data;
+      assert.equal(data.pattern.status, expected);
+      assert.ok(data.chart.profile);
+    }
     const ziweiBirth = { datetime: '2000-08-16T04:00:00+08:00', gender: 'female' };
     const westernBirth = { datetime: '2024-04-08T18:00:00Z', latitude: 25.033, longitude: 121.5654 };
     for (const [name, args, engine] of [

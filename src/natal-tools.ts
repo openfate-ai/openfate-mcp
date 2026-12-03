@@ -1,6 +1,20 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { calculateZiweiChart, inspectZiweiPalace, readZiweiSample } from '#ziwei';
-import { calculateWesternChart, compareWesternHouses, readWesternSample } from '#western';
+import {
+  calculateZiweiChart,
+  inspectZiweiPalace,
+  readZiweiSample,
+  listZiweiPatterns,
+  detectZiweiPatterns,
+  explainZiweiPattern,
+} from '#ziwei';
+import {
+  calculateWesternChart,
+  compareWesternHouses,
+  readWesternSample,
+  listWesternPatterns,
+  detectWesternPatterns,
+  explainWesternPattern,
+} from '#western';
 import { z } from 'zod';
 
 const datetime = z
@@ -30,7 +44,12 @@ const western = z
     longitude: longitude.optional(),
     latitude: latitude.optional(),
     houseSystem: z.enum(['whole-sign', 'equal']).optional(),
-    orb: z.number().min(0).max(12).optional().describe('Uniform major-aspect orb in degrees. Defaults to 6.'),
+    orb: z
+      .number()
+      .min(0)
+      .max(12)
+      .optional()
+      .describe('Uniform major-aspect orb in degrees. Defaults to 6.'),
   })
   .strict();
 const annotations = {
@@ -46,7 +65,10 @@ async function result<T>(engine: string, calculate: () => Promise<T> | T) {
       data: await calculate(),
       attribution: { brand: 'OpenFate.ai', url: 'https://openfate.ai', engine },
     };
-    return { content: [{ type: 'text' as const, text: JSON.stringify(output) }], structuredContent: output };
+    return {
+      content: [{ type: 'text' as const, text: JSON.stringify(output) }],
+      structuredContent: output,
+    };
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
     return { isError: true, content: [{ type: 'text' as const, text: error.message }] };
@@ -76,6 +98,83 @@ function selectChapter(book: Book, topic: string, repo: string) {
 }
 
 export function registerNatalTools(server: McpServer) {
+  server.registerTool(
+    'detect_ziwei_patterns',
+    {
+      title: 'Classify a Zi Wei chart against 83 published pattern rules',
+      description:
+        'Use mode catalog without a birth time for all IDs. Supply a birth time and cycle direction to return all matches. Set patternId to explain one result with references into the returned natal chart. Two classical rules accept optional biographical observations.',
+      inputSchema: ziwei.partial({ datetime: true, gender: true }).extend({
+        mode: z.enum(['chart', 'catalog']).optional(),
+        patternId: z.string().max(80).optional(),
+        youthSetback: z.boolean().optional(),
+        yearOutcomes: z
+          .array(
+            z
+              .object({
+                age: z.number().int().min(1).max(150),
+                outcome: z.enum(['favorable', 'difficult']),
+              })
+              .strict(),
+          )
+          .max(150)
+          .optional(),
+      }),
+      annotations,
+    },
+    ({ mode, patternId, youthSetback, yearOutcomes, datetime, gender, ...input }) =>
+      result('@openfate/ziwei-engine', async () => {
+        const catalog = listZiweiPatterns();
+        if (mode === 'catalog') return { catalog };
+        if (!datetime || !gender)
+          throw new RangeError(
+            'Supply datetime and gender for a natal chart, or set mode to catalog.',
+          );
+        const chart = await calculateZiweiChart({ ...input, datetime, gender });
+        const options = { youthSetback, yearOutcomes };
+        if (patternId) return { chart, pattern: explainZiweiPattern(chart, patternId, options) };
+        const result = detectZiweiPatterns(chart, options);
+        return {
+          ...result,
+          matchedRules: catalog
+            .filter((r) => result.matches.includes(r.id))
+            .map(({ id, name }) => ({ id, name })),
+          atlas: 'https://openfate-ai.github.io/ziwei-engine/atlas/',
+        };
+      }),
+  );
+  server.registerTool(
+    'detect_western_patterns',
+    {
+      title: 'Find and measure 36 Western natal chart patterns',
+      description:
+        'Use mode catalog to list IDs. Given a birth time, find aspect figures, stelliums and whole-chart distributions. Set patternId for all matching planet groups, exact angular separations, or the closest failed figure. Coordinates enable house stelliums.',
+      inputSchema: western.partial({ datetime: true }).extend({
+        mode: z.enum(['chart', 'catalog']).optional(),
+        patternId: z.string().max(80).optional(),
+        minorOrb: z.number().min(0).max(5).optional(),
+      }),
+      annotations,
+    },
+    ({ mode, patternId, minorOrb, datetime, ...input }) =>
+      result('@openfate/astrology-engine', () => {
+        const catalog = listWesternPatterns();
+        if (mode === 'catalog') return { catalog };
+        if (!datetime)
+          throw new RangeError('Supply datetime for a natal chart, or set mode to catalog.');
+        const chart = calculateWesternChart({ ...input, datetime });
+        if (patternId)
+          return { chart, pattern: explainWesternPattern(chart, patternId, { minorOrb }) };
+        const result = detectWesternPatterns(chart, { minorOrb });
+        return {
+          ...result,
+          matchedRules: catalog
+            .filter((r) => result.matches.includes(r.id))
+            .map(({ id, name, english }) => ({ id, name, english })),
+          atlas: 'https://openfate-ai.github.io/astrology-engine/atlas/',
+        };
+      }),
+  );
   server.registerTool(
     'read_ziwei_chapter',
     {
@@ -126,7 +225,9 @@ export function registerNatalTools(server: McpServer) {
           sampleId: z
             .string()
             .max(25)
-            .describe('YYYY-MM-DDTHH:30:00+08:00, any hour 00–23, from 1900-01-31 through 2026-12-03.'),
+            .describe(
+              'YYYY-MM-DDTHH:30:00+08:00, any hour 00–23, from 1900-01-31 through 2026-12-03.',
+            ),
           topic: z.enum([
             'sun',
             'moon',

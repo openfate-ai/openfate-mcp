@@ -1,7 +1,7 @@
 {
   "name": "@openfate/ziwei-engine",
-  "version": "0.2.0",
-  "description": "Local Zi Wei Dou Shu charts with twelve palaces, natal transformations, opposite palaces and explicit clock conventions.",
+  "version": "0.3.0",
+  "description": "Local Zi Wei charts, 83 traceable pattern rules and thirteen reading chapters.",
   "main": "./src/index.cjs",
   "types": "./src/index.d.ts",
   "exports": {

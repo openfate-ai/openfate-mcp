@@ -73,3 +73,4 @@ export function compareWesternHouses(
   equalCusps: Cusp[];
   positions: { body: Body; longitude: number; wholeSignHouse: number; equalHouse: number }[];
 };
+export * from './pattern-types';

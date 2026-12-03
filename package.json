@@ -1,8 +1,8 @@
 {
   "name": "@openfate/bazi-mcp",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "mcpName": "io.github.openfate-ai/bazi-mcp",
-  "description": "Fourteen local MCP tools for BaZi, Zi Wei Dou Shu and Western astrology. Read published chapters in all three chart libraries and trace their rules.",
+  "description": "Sixteen local MCP tools for BaZi, Zi Wei and Western astrology, with 119 Zi Wei and Western pattern rules, chart evidence and published chapters.",
   "type": "module",
   "bin": {
     "openfate-bazi-mcp": "dist/stdio.js"

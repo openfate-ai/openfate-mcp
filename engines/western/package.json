@@ -1,7 +1,7 @@
 {
   "name": "@openfate/astrology-engine",
-  "version": "0.2.0",
-  "description": "Local tropical natal charts with ten geocentric bodies, five major aspects, angles, Whole Sign and Equal houses.",
+  "version": "0.3.0",
+  "description": "Local Western natal charts, 36 aspect, stellium and distribution patterns, and thirteen reading chapters.",
   "main": "./src/index.cjs",
   "types": "./src/index.d.ts",
   "exports": {

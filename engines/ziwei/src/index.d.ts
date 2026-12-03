@@ -74,3 +74,4 @@ export function inspectZiweiPalace(
   opposite: PalaceRef;
   transformations: Transformation[];
 };
+export * from './pattern-types';
