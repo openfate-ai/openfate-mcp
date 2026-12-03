@@ -1,13 +1,14 @@
 name: Update MCP Registry
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
 
 jobs:
   publish:
-    if: contains(github.event.head_commit.message, '[registry]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[registry]')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,18 +18,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Wait for npm registry propagation
-        run: |
-          package_version="$(node -p "require('./package.json').version")"
-          for attempt in {1..12}; do
-            if npm view "@openfate/bazi-mcp@${package_version}" version >/dev/null 2>&1; then
-              exit 0
-            fi
-            echo "Waiting for @openfate/bazi-mcp@${package_version} to become visible (attempt ${attempt}/12)..."
-            sleep 10
-          done
-          echo "::error::@openfate/bazi-mcp@${package_version} did not become visible within 120 seconds."
-          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify the public npm package and its tarball
+        run: node scripts/wait-for-public-package.mjs
 
       - name: Install MCP publisher
         run: |

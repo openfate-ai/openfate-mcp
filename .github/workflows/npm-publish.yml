@@ -37,18 +37,8 @@ jobs:
       - name: Publish package
         run: npm publish --provenance --access public
 
-      - name: Wait for npm registry propagation
-        run: |
-          package_version="$(node -p "require('./package.json').version")"
-          for attempt in {1..12}; do
-            if npm view "@openfate/bazi-mcp@${package_version}" version >/dev/null 2>&1; then
-              exit 0
-            fi
-            echo "Waiting for @openfate/bazi-mcp@${package_version} to become visible (attempt ${attempt}/12)..."
-            sleep 10
-          done
-          echo "::error::@openfate/bazi-mcp@${package_version} did not become visible within 120 seconds."
-          exit 1
+      - name: Verify the public npm package and its tarball
+        run: node scripts/wait-for-public-package.mjs
 
       - name: Install MCP publisher
         run: |
