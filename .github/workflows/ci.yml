@@ -46,6 +46,7 @@ jobs:
           mkdir -p /tmp/openfate-bazi-mcp-packed
           npm install --prefix /tmp/openfate-bazi-mcp-packed ./openfate-bazi-mcp-*.tgz
           test -x /tmp/openfate-bazi-mcp-packed/node_modules/.bin/openfate-bazi-mcp
+          npm ls --all --omit=dev --prefix /tmp/openfate-bazi-mcp-packed >/dev/null
 
       - name: Verify MCPB bundle
         if: matrix.node-version == 22

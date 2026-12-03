@@ -69,7 +69,7 @@
     "@openfate/astrology-engine": "https://github.com/openfate-ai/astrology-engine/releases/download/v0.1.0/openfate-astrology-engine-0.1.0.tgz",
     "@openfate/bazi-engine": "2.2.0",
     "@openfate/true-solar-time": "^4.0.2",
-    "@openfate/ziwei-engine": "https://github.com/openfate-ai/ziwei-engine/releases/download/v0.1.0/openfate-ziwei-engine-0.1.0.tgz",
+    "@openfate/ziwei-engine": "https://github.com/openfate-ai/ziwei-engine/releases/download/v0.1.1/openfate-ziwei-engine-0.1.1.tgz",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -79,9 +79,5 @@
   },
   "engines": {
     "node": ">=20"
-  },
-  "bundleDependencies": [
-    "@openfate/ziwei-engine",
-    "@openfate/astrology-engine"
-  ]
+  }
 }

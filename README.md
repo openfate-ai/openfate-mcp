@@ -308,7 +308,7 @@ tests/tsconfig.source.json` checks the coordinated source contract without emitt
 
 ### Engine compatibility
 
-Version 0.6 uses BaZi 2.2.0, Zi Wei 0.1.0 and Western Astrology 0.1.0. The stdio smoke test calls the installed server, compares its chapter and chart with the SDK, and checks unknown birth times and historical DST. [Test cases](tests/smoke-stdio.ts)
+Version 0.6 uses BaZi 2.2.0, Zi Wei 0.1.1 and Western Astrology 0.1.0. The stdio smoke test calls the installed server, compares its chapter and chart with the SDK, and checks unknown birth times and historical DST. [Test cases](tests/smoke-stdio.ts)
 
 ## Privacy
 
@@ -652,7 +652,7 @@ npm run smoke
 
 ### 引擎相容性
 
-0.6 版使用八字引擎 2.2.0、紫微與西洋占星引擎 0.1.0。測試會啟動 stdio 伺服器，比對 MCP 與 SDK 回傳的命盤和解讀，並涵蓋出生時辰不詳及歷史夏令時間。[測試命例](tests/smoke-stdio.ts)
+0.6 版使用八字引擎 2.2.0、紫微引擎 0.1.1 與西洋占星引擎 0.1.0。測試會啟動 stdio 伺服器，比對 MCP 與 SDK 回傳的命盤和解讀，並涵蓋出生時辰不詳及歷史夏令時間。[測試命例](tests/smoke-stdio.ts)
 
 ## 隱私
 
