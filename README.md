@@ -1,15 +1,35 @@
-# OpenFate Bazi MCP
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/hero-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="assets/figures/hero-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/hero-dark.webp">
+  <img src="assets/figures/hero.webp" width="100%" alt="OpenFate Bazi MCP (八字 MCP) v0.5.0: 8 local tools for Claude Code, Claude Desktop and Cursor. npx -y @openfate/bazi-mcp@0.5.0">
+</picture>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@openfate/bazi-mcp"><img alt="npm" src="https://img.shields.io/npm/v/@openfate/bazi-mcp?style=flat-square&label=npm&labelColor=0e0e0d&color=eaeaea"></a>
+  <a href="https://github.com/openfate-ai/openfate-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/openfate-ai/openfate-mcp/ci.yml?branch=main&style=flat-square&label=tests&labelColor=0e0e0d&color=eaeaea"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="https://github.com/openfate-ai/openfate-mcp/releases/tag/v0.5.0"><img alt="Desktop extension" src="https://img.shields.io/badge/desktop-.mcpb-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+  <a href="https://github.com/openfate-ai/bazi-engine"><img alt="Engine" src="https://img.shields.io/badge/engine-bazi--engine-eaeaea?style=flat-square&labelColor=0e0e0d"></a>
+</p>
+
+<p align="center"><a href="https://github.com/openfate-ai/openfate-mcp/releases/download/v0.5.0/openfate-bazi-mcp-v0.5.0.mcpb"><strong>Download for Claude Desktop</strong></a>　·　<a href="#install">Claude Code setup</a>　·　<a href="#cursor">Cursor setup</a>　·　<a href="#ren-tieqiao">Recreate Ren Tieqiao’s chart</a>　·　<a href="#connect-zh">繁體中文安裝</a></p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/stats-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="assets/figures/stats-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/stats-dark.webp">
+  <img src="assets/figures/stats.webp" width="100%" alt="8 local tools, no API key, 1,112,328 corpus samples, stdio server for Node.js 20+.">
+</picture>
 
 **Eight local BaZi tools for Claude Code, Claude Desktop and Cursor.** Calculate the Four Pillars, inspect the solar-time correction or ask which chart fields selected a relationship reading. No OpenFate API key is required.
 
-[**Download for Claude Desktop**](https://github.com/openfate-ai/openfate-mcp/releases/download/v0.5.0/openfate-bazi-mcp-v0.5.0.mcpb) · [Claude Code setup](#install) · [Cursor setup](#cursor) · [Recreate Ren Tieqiao’s chart](#ren-tieqiao) · [繁體中文安裝](#connect-zh)
-
-<div>
 <a href="#try-one-chart"><picture>
-  <source media="(max-width: 600px)" srcset="assets/cover-mobile.webp">
-  <img src="assets/cover.webp" alt="The same read_bazi_relationship tool returns day-hour-destruction at 08:30 and day-hour-harm at 12:30. Jump to the example request." width="100%">
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/two-rules-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="assets/figures/two-rules-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/two-rules-dark.webp">
+  <img src="assets/figures/two-rules.webp" width="100%" alt="The same read_bazi_relationship tool returns day-hour-destruction at 08:30 (戊辰) and day-hour-harm at 12:30 (庚午) for August 15, 1997. Jump to the example request.">
 </picture></a>
-</div>
 
 Two birth times, two rule IDs. [Try this request](#try-one-chart) or [explore all eight tools](#tools). For the **1,112,328 chart samples and 14,460,264 life chapters** available offline, visit the [OpenFate Bazi Engine](https://github.com/openfate-ai/bazi-engine).
 
@@ -204,6 +224,13 @@ Use this when a user asks why OpenFate's hour pillar differs from a clock-time t
 <a id="ren-tieqiao"></a>
 
 ### `reverse_bazi_to_solar_times`
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/reverse-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="assets/figures/reverse-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/reverse-dark.webp">
+  <img src="assets/figures/reverse.webp" width="100%" alt="reverse_bazi_to_solar_times finds 1953-06-24 and 2013-06-09 for 癸巳 戊午 丙午 壬辰. At 08:30 both charts keep the same pillars after True Solar Time.">
+</picture>
 
 Ren Tieqiao recorded his own Four Pillars in his commentary on *Di Tian Sui*. Paste this request into Claude or Cursor after connecting the server.
 
@@ -489,6 +516,13 @@ MCP 固定使用 `DAYUN_SECOND_V2`，呼叫端不能暗中切換起運規則。�
 <a id="ren-tieqiao-zh"></a>
 
 ### `reverse_bazi_to_solar_times`
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/figures/reverse-small-dark.webp">
+  <source media="(max-width: 700px)" srcset="assets/figures/reverse-small.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/reverse-dark.webp">
+  <img src="assets/figures/reverse.webp" width="100%" alt="用 reverse_bazi_to_solar_times 反查癸巳、戊午、丙午、壬辰，得到 1953 年 6 月 24 日與 2013 年 6 月 9 日。兩盤 08:30 換算真太陽時後四柱不變。">
+</picture>
 
 要重排任鐵樵自記的八字，可以把這句貼進已連上工具的對話。
 

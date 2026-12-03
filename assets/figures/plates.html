@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenFate Bazi MCP figures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- README figures, same ink system as openfate-ai/bazi-engine learn/figures/plates.html.
+       Render: node assets/figures/render.cjs (needs playwright and python3 with Pillow). ?theme=dark previews dark. -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0e0e0d;
+      --muted: #6b6a66;
+      --rule: #d6d5d0;
+      --inv-bg: #0e0e0d;
+      --inv-ink: #ffffff;
+      --cover: #0e0e0d;
+      --cover-line: rgba(255,255,255,.07);
+      --serif: "Noto Serif TC", "Songti TC", serif;
+      --sans: "Noto Sans TC", "PingFang TC", sans-serif;
+      --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --ink: #f0f6fc;
+      --muted: #9198a1;
+      --rule: #30363d;
+      --inv-bg: #f0f6fc;
+      --inv-ink: #0d1117;
+      --cover: #010409;
+      --cover-line: rgba(255,255,255,.05);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e6e6e3; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    :root[data-theme="dark"] body { background: #000; }
+    main { width: min(100%, 850px); margin: 0 auto; display: grid; gap: 24px; padding: 24px 0; }
+    h2, p, dl, dd { margin: 0; }
+    figure { margin: 0; min-width: 0; background: var(--bg); padding: 30px 36px 32px; border-top: 2px solid var(--ink); }
+    figcaption { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+    .kicker { font: 500 11.5px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .kicker b { color: var(--ink); font-weight: 500; }
+    h2 { font: 600 30px/1.25 var(--serif); letter-spacing: .06em; margin-top: 8px; }
+    .meta { font: 400 13px/1.3 var(--mono); color: var(--muted); white-space: nowrap; letter-spacing: .04em; }
+    .en { display: block; font: 400 12.5px/1.45 var(--mono); color: var(--muted); letter-spacing: .01em; }
+    .inv { background: var(--inv-bg); color: var(--inv-ink); }
+
+    /* cover */
+    .cover { position: relative; background: var(--cover); color: #f4f2ec; border: 0; padding: 76px 40px 64px; text-align: center; overflow: hidden; }
+    :root[data-theme="dark"] .cover { box-shadow: inset 0 0 0 1px #30363d; }
+    .cover:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--cover-line) 0 1px, transparent 1px 60px); }
+    .cover > * { position: relative; }
+    .cover .kick { font: 400 13px/1 var(--mono); letter-spacing: .5em; color: #8c8a84; text-transform: uppercase; padding-left: .5em; }
+    .cover .title { font: 900 104px/1 var(--serif); letter-spacing: .26em; padding-left: .26em; margin-top: 30px; }
+    .cover .sub { font: 400 21px/1.4 var(--serif); color: #b9b6ad; margin-top: 30px; letter-spacing: .06em; }
+    .cover .sub i { font-style: normal; margin: 0 .9em; color: #6f6d67; }
+    .cover .cmd { display: inline-block; font: 400 13px/1 var(--mono); color: #8c8a84; margin-top: 38px; padding: 11px 16px; border: 1px solid #3a3936; }
+
+    /* stats strip */
+    .stats { display: grid; grid-template-columns: 1.25fr 1.3fr .7fr 1.2fr; border-top: 2px solid var(--ink); padding: 18px 4px 4px; }
+    .stats > div + div { padding-left: 20px; }
+    .stats dd { font: 600 34px/1.1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+    .stats dt { font: 400 13px/1.4 var(--sans); color: var(--muted); margin-top: 6px; }
+
+    /* one character apart */
+    .charts { display: grid; grid-template-columns: 1fr 1fr; padding-top: 22px; }
+    .charts > div + div { border-left: 1px solid var(--rule); padding-left: 32px; }
+    .charts > div:first-child { padding-right: 32px; }
+    .chart-name { font: 600 17px/1.3 var(--serif); letter-spacing: .06em; display: flex; justify-content: space-between; align-items: baseline; }
+    .chart-name span { font: 400 11.5px/1 var(--mono); color: var(--muted); letter-spacing: .14em; }
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; text-align: center; }
+    .pillars i { font: 400 11px/1 var(--mono); font-style: normal; color: var(--muted); letter-spacing: .08em; display: block; margin-bottom: 10px; }
+    .pillars b { display: block; font: 600 50px/1.2 var(--serif); }
+    .pillars b.hit { background: var(--inv-bg); color: var(--inv-ink); margin: 2px 6px 0; }
+    .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 400 15px/1.45 var(--serif); }
+    .foot .en { text-align: right; }
+
+    /* hidden stems */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; padding-top: 22px; }
+    .pair > div + div { border-left: 1px solid var(--rule); padding-left: 32px; }
+    .pair > div:first-child { padding-right: 32px; }
+    .hour { display: flex; align-items: baseline; gap: 16px; }
+    .hour time { font: 400 20px/1 var(--mono); color: var(--muted); }
+    .hour strong { font: 600 58px/1.1 var(--serif); letter-spacing: .08em; }
+    .stems { margin-top: 16px; display: flex; align-items: baseline; gap: 12px; }
+    .stems small { font: 400 12px/1 var(--mono); color: var(--muted); }
+    .stems span { font: 600 28px/1.2 var(--serif); letter-spacing: .14em; }
+    .stems span b { background: var(--inv-bg); color: var(--inv-ink); padding: 0 .12em 0 .16em; font-weight: 600; }
+    .finding { margin-top: 14px; font: 400 15px/1.4 var(--serif); }
+
+    /* branch pairs */
+    .rel-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .rel-title time { font: 400 24px/1 var(--mono); }
+    .rel-title strong { font: 600 22px/1.2 var(--serif); letter-spacing: .06em; }
+    .route { display: grid; grid-template-columns: auto minmax(16px, 1fr) 7.5em; gap: 12px; align-items: center; margin-top: 10px; }
+    .route .ends { font: 600 24px/1.25 var(--serif); letter-spacing: .04em; }
+    .route .ends b { font-weight: 600; background: var(--inv-bg); color: var(--inv-ink); padding: 0 .08em; }
+    .route .wire { height: 0; border-top: 1.5px solid var(--ink); }
+    .route.clash .wire { border-top: 1.5px dashed var(--muted); }
+    .route .meaning { font: 600 14px/1.3 var(--serif); text-align: right; }
+    .route .meaning .en { display: inline; margin-left: 6px; font-size: 11.5px; font-weight: 400; }
+    .key { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 14px/1.4 var(--serif); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+
+    /* sampling */
+    .counts { display: grid; grid-template-columns: 1fr 1fr 1.25fr; margin: 24px 0 22px; }
+    .counts > div { display: flex; flex-direction: column-reverse; gap: 6px; }
+    .counts > div + div { border-left: 1px solid var(--rule); padding-left: 22px; }
+    .counts dt { font: 600 15px/1.3 var(--serif); }
+    .counts dd { font: 600 52px/1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+    .cadence { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px var(--mono); color: var(--muted); }
+    .ticks { position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: 14px; }
+    .ticks:before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--ink); }
+    .ticks b { width: 1px; height: 8px; background: var(--ink); }
+    .ticks b:first-child, .ticks b:last-child { height: 14px; }
+
+    /* rule trace */
+    .trace-body { display: grid; grid-template-columns: 30% 1fr; align-items: center; padding-top: 22px; }
+    .relation-type { font: 600 64px/1 var(--serif); letter-spacing: .06em; }
+    .relation-type .en { margin-top: 12px; font-size: 13px; letter-spacing: .08em; }
+    .receipt { border-left: 1px solid var(--rule); padding-left: 28px; }
+    .receipt > div { display: grid; grid-template-columns: 6em 1fr; align-items: baseline; gap: 8px; padding: 8px 0; }
+    .receipt > div + div { border-top: 1px solid var(--rule); }
+    .receipt dt { font: 400 12px/1.3 var(--mono); color: var(--muted); }
+    .receipt dd { font: 400 16px/1.35 var(--mono); overflow-wrap: anywhere; }
+    .receipt dd b { font-weight: 400; background: var(--inv-bg); color: var(--inv-ink); padding: 0 .15em; }
+
+    .stats4 { grid-template-columns: .7fr .8fr 1.4fr 1fr; }
+    /* tool calls */
+    .call { font: 400 15px/1.3 var(--mono); color: var(--muted); display: flex; justify-content: space-between; gap: 12px; padding-top: 18px; }
+    .call b { color: var(--ink); font-weight: 500; font-size: 22px; }
+    .rows { margin-top: 14px; }
+    .rows > div { display: grid; grid-template-columns: 96px 130px 1fr; align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+    
+    .rows time { font: 400 20px/1 var(--mono); color: var(--muted); }
+    .rows strong { font: 600 44px/1.15 var(--serif); letter-spacing: .06em; white-space: nowrap; }
+    .rows strong b { font-weight: 600; background: var(--inv-bg); color: var(--inv-ink); padding: 0 .06em; }
+    .rows code { font: 500 21px/1.3 var(--mono); }
+    .rows .note { font: 400 14px/1.4 var(--serif); color: var(--muted); grid-column: 3; }
+    .reverse { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: center; padding-top: 24px; }
+    .reverse .pillars b { font-size: 44px; }
+    .arrow { font: 400 30px/1 var(--mono); color: var(--muted); }
+    .dates > div { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid var(--rule); }
+    
+    .dates strong { font: 600 30px/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+    .dates span { font: 400 14px/1 var(--mono); color: var(--muted); }
+
+    @media (max-width: 590px) {
+      .stats.stats4 { grid-template-columns: 1fr 1fr; }
+      .call { display: block; font-size: 12px; } .call b { display: block; font-size: 17px; margin-bottom: 4px; }
+      .rows > div { grid-template-columns: 64px 1fr; gap: 4px 12px; }
+      .rows code { grid-column: 1 / -1; font-size: 15px; }
+      .rows strong { font-size: 36px; } .rows time { font-size: 16px; }
+      .reverse { grid-template-columns: 1fr; gap: 10px; } .arrow { transform: rotate(90deg); justify-self: center; }
+      .reverse .pillars b { font-size: 38px; } .dates strong { font-size: 24px; }
+      main { gap: 14px; }
+      figure { padding: 18px 18px 20px; }
+      h2 { font-size: 23px; }
+      figcaption { align-items: flex-start; gap: 8px; }
+      .meta { font-size: 11px; padding-top: 2px; }
+      .kicker { font-size: 10.5px; letter-spacing: .1em; }
+      .cover { padding: 44px 16px 38px; }
+      .cover:before { background: repeating-linear-gradient(90deg, var(--cover-line) 0 1px, transparent 1px 40px); }
+      .cover .kick { font-size: 10px; letter-spacing: .3em; }
+      .cover .title { font-size: 56px; margin-top: 20px; letter-spacing: .18em; padding-left: .18em; }
+      .cover .sub { font-size: 12.5px; margin-top: 18px; letter-spacing: 0; }
+      .cover .sub i { margin: 0 .5em; }
+      .cover .cmd { font-size: 11px; margin-top: 24px; padding: 8px 10px; }
+      .stats { grid-template-columns: 1fr 1fr; row-gap: 16px; padding-top: 14px; }
+      .stats > div + div { padding-left: 0; }
+      .stats > div:nth-child(even) { padding-left: 16px; }
+      .stats dd { font-size: 27px; }
+      .stats dt { font-size: 12px; }
+      .charts, .pair { grid-template-columns: 1fr; padding-top: 6px; }
+      .charts > div, .pair > div { padding: 14px 0 !important; }
+      .charts > div + div, .pair > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+      .pillars b { font-size: 40px; }
+      .pillars i { margin-bottom: 6px; }
+      .foot, .key { display: block; font-size: 13.5px; margin-top: 6px; }
+      .foot .en { text-align: left; margin-top: 4px; font-size: 11.5px; }
+      .key .en { margin-top: 4px; font-size: 11.5px; }
+      .hour time { font-size: 16px; }
+      .hour strong { font-size: 44px; }
+      .stems span { font-size: 24px; }
+      .finding { font-size: 14px; }
+      .rel-title time { font-size: 19px; }
+      .rel-title strong, .route .ends { font-size: 19px; }
+      .route { grid-template-columns: auto minmax(12px, 1fr) auto; }
+      .route .meaning .en { display: none; }
+      .counts { display: block; margin: 8px 0 12px; }
+      .counts > div, .counts > div + div { flex-direction: row-reverse; justify-content: space-between; align-items: center; border-left: 0; padding: 10px 0; }
+      .counts > div + div { border-top: 1px solid var(--rule); }
+      .counts dd { font-size: 34px; }
+      .counts dt { font-size: 14px; }
+      .cadence { font-size: 11px; gap: 8px; }
+      .trace-body { display: block; padding-top: 14px; }
+      .relation-type { font-size: 44px; }
+      .relation-type .en { display: inline; margin-left: 10px; }
+      .receipt { border-left: 0; border-top: 1px solid var(--rule); padding: 6px 0 0; margin-top: 14px; }
+      .receipt > div { grid-template-columns: 4.6em 1fr; }
+      .receipt dd { font-size: 13.5px; }
+    }
+  </style>
+  <script>const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body>
+  <main>
+    <figure id="hero" class="cover">
+      <div class="kick">OpenFate · Bazi MCP · v0.5.0</div>
+      <div class="title">八字 MCP</div>
+      <div class="sub">8 local tools<i>·</i>Claude Code<i>·</i>Claude Desktop<i>·</i>Cursor</div>
+      <div class="cmd">npx -y @openfate/bazi-mcp@0.5.0</div>
+    </figure>
+
+    <figure id="stats" style="padding:0 0 6px;border:0">
+      <dl class="stats stats4"><div><dd>8</dd><dt>local tools · 本機工具</dt></div><div><dd>0</dd><dt>API keys · 免金鑰</dt></div><div><dd>1,112,328</dd><dt>samples · 排盤樣本</dt></div><div><dd>stdio</dd><dt>Node.js 20+</dt></div></dl>
+    </figure>
+
+    <figure id="two-rules">
+      <figcaption><div><div class="kicker"><b>Fig. 01</b> · Two birth times, two rule IDs</div><h2>換個時辰，換一條規則</h2></div><span class="meta">1997.08.15 · UTC+8 · 120° E</span></figcaption>
+      <p class="call"><b>read_bazi_relationship</b><span>female · no DST</span></p>
+      <div class="rows">
+        <div><time>08:30</time><strong>戊<b>辰</b></strong><code>day-hour-destruction</code></div>
+        <div><time>12:30</time><strong>庚<b>午</b></strong><code>day-hour-harm</code></div>
+      </div>
+      <p class="key"><span>日支丑遇辰相破，遇午相害。</span><span class="en">evidence → data.reading.evidence · /interactions/1/id</span></p>
+    </figure>
+
+    <figure id="reverse">
+      <figcaption><div><div class="kicker"><b>Fig. 02</b> · Reverse search</div><h2>從四柱找回出生日</h2></div><span class="meta">《滴天髓闡微》任鐵樵自造</span></figcaption>
+      <p class="call"><b>reverse_bazi_to_solar_times</b><span>1900–2026 · ZI_HOUR_23</span></p>
+      <div class="reverse">
+        <div class="pillars">
+          <div><i>年 YEAR</i><b>癸</b><b>巳</b></div><div><i>月 MONTH</i><b>戊</b><b>午</b></div>
+          <div><i>日 DAY</i><b>丙</b><b>午</b></div><div><i>時 HOUR</i><b>壬</b><b>辰</b></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="dates">
+          <div><strong>1953.06.24</strong><span>08:30 · male</span></div>
+          <div><strong>2013.06.09</strong><span>08:30 · male</span></div>
+        </div>
+      </div>
+      <p class="key"><span>兩個日期換算真太陽時後，四柱仍是癸巳、戊午、丙午、壬辰。</span><span class="en">Both still read the same pillars after True Solar Time.</span></p>
+    </figure>
+  </main>
+</body>
+</html>
